@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JusticeChain | Decentralized Legal Evidence</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  </head>
+  <body data-page="home">
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Blockchain Legal Infrastructure</p>
+          <h1 class="brand">JusticeChain  ⚖️</h1>
+        </div>
+        <nav class="topbar-actions">
+          <a class="ghost-link" href="register.html">Register</a>
+          <a class="ghost-link" href="login.html">Login</a>
+        </nav>
+      </header>
+
+      <main class="hero-grid">
+        <section class="hero-card glow-card">
+          <p class="chip">Trusted Digital Evidence</p>
+          <h2>Secure legal evidence with blockchain-backed integrity.</h2>
+          <p class="hero-copy">
+            JusticeChain is a blockchain-powered platform for secure and transparent digital evidence management.
+It ensures tamper-proof storage and reliable verification of digital evidence.
+The platform streamlines legal workflows across citizens, police, lawyers, and judges.
+
+          </p>
+          <div class="cta-row">
+            <button id="connectWalletBtn" class="primary-btn">Connect Wallet</button>
+            <button id="disconnectWalletBtn" class="ghost-button">Disconnect Wallet</button>
+            <a class="secondary-btn" href="register.html">Register</a>
+            <a class="secondary-btn" href="login.html">Login</a>
+          </div>
+          <p class="form-footnote">
+            Disconnect clears the app wallet and requests a MetaMask permission reset, so the next
+            connect should ask again.
+          </p>
+          <div class="wallet-panel">
+            <span class="label">Connected Wallet</span>
+            <p id="walletAddress" class="wallet-value">Not connected</p>
+          </div>
+          <p id="statusMessage" class="status-text"></p>
+        </section>
+
+        <aside class="info-panel">
+          <div class="stat-card">
+            <span>1</span>
+            <p>🔐 Tamper-Proof Evidence Storage</p>
+            <p>All evidence is securely stored on blockchain, preventing alteration or deletion.</p>
+          </div>
+          <div class="stat-card">
+            <span>2</span>
+            <p>🦊 Secure Wallet Integration</p>
+            <p>Users connect via MetaMask to ensure authenticated and traceable actions.</p>
+          </div>
+          <div class="stat-card">
+            <span>3</span>
+            <p>⚖️ Role-Based Legal Workflow</p>
+            <p>Structured flow for Citizens, Police, Lawyers, and Judges for efficient case handling.</p>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

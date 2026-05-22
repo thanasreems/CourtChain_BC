@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | JusticeChain</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  </head>
+  <body data-page="register">
+    <div class="auth-layout">
+      <section class="auth-copy">
+        <p class="eyebrow">Join The Network</p>
+        <h1>Create a JusticeChain account</h1>
+        <p>
+          Choose your legal role, connect your wallet, and start using a simple decentralized
+          workflow for secure evidence management.
+        </p>
+        <a class="ghost-link" href="index.html">Back to Home</a>
+      </section>
+
+      <section class="auth-card glow-card">
+        <form id="registerForm" class="form-grid">
+          <h2>Register</h2>
+
+          <label>
+            Full Name
+            <input type="text" id="registerName" placeholder="Enter full name" required />
+          </label>
+
+          <label>
+            Email
+            <input type="email" id="registerEmail" placeholder="Enter email" required />
+          </label>
+
+          <label>
+            Password
+            <input type="password" id="registerPassword" placeholder="Enter password" required />
+          </label>
+
+          <label>
+            Role
+            <select id="registerRole" required>
+              <option value="Citizen">Citizen</option>
+              <option value="Police">Police</option>
+              <option value="Lawyer">Lawyer</option>
+              <option value="Judge">Judge</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </label>
+
+          <button type="button" id="registerWalletBtn" class="secondary-btn full-width">
+            Connect Wallet
+          </button>
+          <p id="registerWalletDisplay" class="wallet-value compact">Not connected</p>
+
+          <button type="submit" class="primary-btn full-width">Create Account</button>
+          <p class="form-footnote">
+            Already registered? <a href="login.html">Login here</a>
+          </p>
+          <p id="registerMessage" class="status-text"></p>
+        </form>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

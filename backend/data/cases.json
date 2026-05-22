@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "title": "Road Accident",
+    "summary": "car hit a bike ,incident was captured on dashcam footage.Minor injuries were reported",
+    "evidenceIds": [
+      1,
+      2
+    ],
+    "firId": 1,
+    "firNumber": "FIR-2026-0001",
+    "lawyerName": "Laura Lawyer",
+    "lawyerNotes": "image evidence clearly shows overspeeding",
+    "status": "Closed",
+    "decision": "Convicted",
+    "judgeRemarks": "evidence shows clear negligence and supports conviction",
+    "closed": true,
+    "createdAt": "2026-04-01T03:08:45.187Z",
+    "linkedEvidenceCount": 2,
+    "judgeName": "Jason Judge",
+    "updatedAt": "2026-04-06T04:17:02.536Z"
+  },
+  {
+    "id": 2,
+    "title": "Road Accidebt",
+    "summary": "car hit",
+    "evidenceIds": [
+      1,
+      2
+    ],
+    "firId": 1,
+    "firNumber": "FIR-2026-0001",
+    "lawyerName": "Laura Lawyer",
+    "lawyerNotes": "",
+    "status": "Closed",
+    "decision": "Pending",
+    "judgeRemarks": "insufficient evi",
+    "closed": true,
+    "createdAt": "2026-04-06T03:50:44.137Z",
+    "linkedEvidenceCount": 2,
+    "judgeName": "Jason Judge",
+    "updatedAt": "2026-04-06T03:53:24.836Z"
+  }
+]

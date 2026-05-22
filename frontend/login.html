@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | JusticeChain</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  </head>
+  <body data-page="login">
+    <div class="auth-layout">
+      <section class="auth-copy">
+        <p class="eyebrow">Secure Access</p>
+        <h1>Sign in to your dashboard</h1>
+        <p>
+          Log in with the account created through the backend API. Your dashboard will adapt to
+          your role and show the actions available to you.
+        </p>
+        <a class="ghost-link" href="index.html">Back to Home</a>
+      </section>
+
+      <section class="auth-card glow-card">
+        <form id="loginForm" class="form-grid">
+          <h2>Login</h2>
+
+          <label>
+            Email
+            <input type="email" id="loginEmail" placeholder="Enter email" required />
+          </label>
+
+          <label>
+            Password
+            <input type="password" id="loginPassword" placeholder="Enter password" required />
+          </label>
+
+          <button type="submit" class="primary-btn full-width">Login</button>
+          <p class="form-footnote">
+            Need an account? <a href="register.html">Create one</a>
+          </p>
+          <p id="loginMessage" class="status-text"></p>
+        </form>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "name": "System Admin",
+    "email": "admin@justicechain.local",
+    "password": "admin123",
+    "role": "Admin",
+    "walletAddress": ""
+  },
+  {
+    "id": 2,
+    "name": "user",
+    "email": "user@gmail.com",
+    "password": "1234",
+    "role": "Citizen",
+    "walletAddress": "0x067bb696fbda90ccbcf87ae9627bdd2a2503b464"
+  },
+  {
+    "id": 3,
+    "name": "PeterPolice",
+    "email": "police@example.com",
+    "password": "1234",
+    "role": "Police",
+    "walletAddress": "0x067bb696fbda90ccbcf87ae9627bdd2a2503b464"
+  },
+  {
+    "id": 4,
+    "name": "Laura Lawyer",
+    "email": "lawyer@example.com",
+    "password": "1234",
+    "role": "Lawyer",
+    "walletAddress": "0x067bb696fbda90ccbcf87ae9627bdd2a2503b464"
+  },
+  {
+    "id": 5,
+    "name": "Jason Judge",
+    "email": "judge@example.com",
+    "password": "1234",
+    "role": "Judge",
+    "walletAddress": "0x067bb696fbda90ccbcf87ae9627bdd2a2503b464"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "firNumber": "FIR-2026-0001",
+    "evidenceId": 1,
+    "evidenceTitle": "cctv",
+    "incidentTitle": "Accident",
+    "incidentSummary": "car accident",
+    "stationName": "Gandhi nagar central police station",
+    "filedBy": "PeterPolice",
+    "status": "FIR Filed",
+    "createdAt": "2026-04-01T03:01:50.310Z"
+  }
+]

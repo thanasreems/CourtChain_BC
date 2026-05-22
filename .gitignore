@@ -1,0 +1,23 @@
+# Environment files
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Hardhat / build outputs
+cache/
+artifacts/
+**/cache/
+**/artifacts/
+
+# Uploaded files and runtime data
+uploads/
+**/uploads/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

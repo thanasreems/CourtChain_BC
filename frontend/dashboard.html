@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | JusticeChain</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  </head>
+  <body data-page="dashboard">
+    <div class="dashboard-shell">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">JusticeChain Control Center</p>
+          <h1>Role-Based Dashboard</h1>
+        </div>
+        <div class="header-actions">
+          <button id="dashboardWalletBtn" class="secondary-btn">Connect Wallet</button>
+          <button id="dashboardDisconnectWalletBtn" class="ghost-button">Disconnect Wallet</button>
+          <button id="logoutBtn" class="ghost-button">Logout</button>
+        </div>
+      </header>
+      <p class="form-footnote">
+        Disconnect clears the app wallet and requests a MetaMask permission reset, so the next
+        connect should ask again.
+      </p>
+
+      <section class="identity-grid">
+        <article class="identity-card glow-card">
+          <span>User</span>
+          <h2 id="dashboardUserName">Guest</h2>
+        </article>
+        <article class="identity-card glow-card">
+          <span>Role</span>
+          <h2 id="dashboardUserRole">Unassigned</h2>
+        </article>
+        <article class="identity-card glow-card">
+          <span>Wallet</span>
+          <h2 id="dashboardWalletAddress">Not connected</h2>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel glow-card">
+          <div class="panel-head">
+            <h3>System Feed</h3>
+            <button id="refreshDataBtn" class="ghost-button small">Refresh</button>
+          </div>
+          <div id="dashboardNotice" class="notice-banner">
+            Connect your wallet and use the panel assigned to your role.
+          </div>
+          <div class="split-panel">
+            <div>
+              <h4>Evidence Records</h4>
+              <div id="evidenceList" class="list-stack empty-state">Loading evidence...</div>
+            </div>
+            <div>
+              <h4>Legal Cases</h4>
+              <div id="caseList" class="list-stack empty-state">Loading cases...</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel glow-card">
+          <div class="panel-head">
+            <h3 id="rolePanelTitle">Role Actions</h3>
+          </div>
+          <div id="rolePanelContent"></div>
+        </article>
+      </section>
+    </div>
+
+    <template id="citizenTemplate">
+      <form id="evidenceForm" class="form-grid">
+        <p class="section-copy">
+          Citizens can submit a complaint and optionally attach raw evidence. If a file is attached
+          and a wallet is connected, the description is also written to blockchain.
+        </p>
+        <label>
+          Complaint Title
+          <input type="text" id="evidenceTitle" placeholder="Noise complaint near market" required />
+        </label>
+        <label>
+          Complaint Details
+          <textarea id="evidenceComplaint" rows="4" placeholder="Describe the incident or complaint" required></textarea>
+        </label>
+        <label>
+          Raw Evidence Notes
+          <textarea id="evidenceDescription" rows="4" placeholder="Optional notes about photo, audio, or document evidence"></textarea>
+        </label>
+        <label>
+          Evidence Type
+          <select id="evidenceType" required>
+            <option value="Image">Image</option>
+            <option value="Video">Video</option>
+            <option value="Audio">Audio</option>
+            <option value="Document">Document</option>
+            <option value="Complaint Only">Complaint Only</option>
+          </select>
+        </label>
+        <label>
+          Upload Raw Evidence File (Optional)
+          <input
+            type="file"
+            id="evidenceFile"
+            accept="image/*,video/*,audio/*,.pdf"
+          />
+        </label>
+        <button type="submit" class="primary-btn full-width">Submit Complaint</button>
+        <p id="evidenceMessage" class="status-text"></p>
+      </form>
+    </template>
+
+    <template id="policeTemplate">
+      <div class="action-stack">
+        <p class="section-copy">
+          Police can review submitted evidence, mark items as verified, and file an FIR once the
+          evidence is verified.
+        </p>
+        <form id="policeEvidenceForm" class="form-grid">
+          <h4>Upload Verified Police Evidence</h4>
+          <label>
+            Evidence Title
+            <input type="text" id="policeEvidenceTitle" placeholder="Officer bodycam clip" required />
+          </label>
+          <label>
+            Evidence Notes
+            <textarea id="policeEvidenceDescription" rows="3" placeholder="Short description of verified evidence" required></textarea>
+          </label>
+          <label>
+            Evidence Type
+            <select id="policeEvidenceType" required>
+              <option value="Image">Image</option>
+              <option value="Video">Video</option>
+              <option value="Audio">Audio</option>
+              <option value="Document">Document</option>
+            </select>
+          </label>
+          <label>
+            Upload Verified File (Optional)
+            <input type="file" id="policeEvidenceFile" accept="image/*,video/*,audio/*,.pdf" />
+          </label>
+          <button type="submit" class="secondary-btn full-width">Upload Verified Evidence</button>
+          <p id="policeEvidenceMessage" class="status-text"></p>
+        </form>
+        <div id="policeEvidencePanel" class="list-stack"></div>
+        <div id="policeFirPanel" class="list-stack"></div>
+      </div>
+    </template>
+
+    <template id="lawyerTemplate">
+      <form id="caseForm" class="form-grid">
+        <p class="section-copy">
+          Lawyers can group verified evidence into a case summary for judicial review.
+        </p>
+        <label>
+          Case Title
+          <input type="text" id="caseTitle" placeholder="Case name" required />
+        </label>
+        <label>
+          Case Summary
+          <textarea id="caseSummary" rows="4" placeholder="Summarize the case" required></textarea>
+        </label>
+        <label>
+          Lawyer Notes / Points
+          <textarea
+            id="caseLawyerNotes"
+            rows="4"
+            placeholder="Add legal notes, arguments, or key points for this FIR and evidence"
+          ></textarea>
+        </label>
+        <label>
+          Related FIR
+          <select id="caseFirSelect">
+            <option value="">No FIR linked</option>
+          </select>
+        </label>
+        <fieldset class="selection-box">
+          <legend>Select Verified Evidence</legend>
+          <div id="verifiedEvidenceOptions" class="checkbox-grid"></div>
+        </fieldset>
+        <button type="submit" class="primary-btn full-width">Create Case</button>
+        <p id="caseMessage" class="status-text"></p>
+      </form>
+    </template>
+
+    <template id="judgeTemplate">
+      <div class="action-stack">
+        <p class="section-copy">
+          Judges can review the full case record, choose a decision, add remarks, and close the
+          case.
+        </p>
+        <div id="judgeCasePanel" class="list-stack"></div>
+      </div>
+    </template>
+
+    <template id="adminTemplate">
+      <div class="action-stack">
+        <p class="section-copy">Admins can review all users and update roles directly from the dashboard.</p>
+        <form id="adminCreateUserForm" class="form-grid">
+          <h4>Add New User</h4>
+          <label>
+            Name
+            <input type="text" id="adminNewUserName" placeholder="Enter name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" id="adminNewUserEmail" placeholder="Enter email" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="adminNewUserPassword" placeholder="Enter password" required />
+          </label>
+          <label>
+            Role
+            <select id="adminNewUserRole" required>
+              <option value="Citizen">Citizen</option>
+              <option value="Police">Police</option>
+              <option value="Lawyer">Lawyer</option>
+              <option value="Judge">Judge</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </label>
+          <button type="submit" class="secondary-btn full-width">Create User</button>
+          <p id="adminUserMessage" class="status-text"></p>
+        </form>
+        <div id="adminUsersPanel" class="list-stack"></div>
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
